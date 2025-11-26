@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+   <center><h2>CONTACT US :</h2></center>
+
+<p class="p1">
+
+<center><h2>MAKE AN APPOINTMENT</h2>
+
+YaliEvents is an Event Mangaement based out of Ramanathapuram.
+ We specialize in planning and excuting of wedding and any kind of events.
+ <br>
+ <br>
+ <br><br><br>
+ <div id="table">
+ <table >
+<form action="/appoimentinsert" method="post">
+<tr><td><label for="">Name</label></td>
+<td><input type="" name=""id=username style="width: 250px;height: 30px;"></td></tr>
+<tr><td><label for="">phone</label></td>
+<td><input type="tel" name="" id="usernumber" style="width: 250px;height: 30px;"></td></tr>
+<tr><td><label for="">E-Mail</label></td>
+<td><input type="text" name=""id="usermail" style="width: 250px;height: 30px;"></td></tr>
+<tr><td><label for="">Booking For</label></td>
+<td><input type="text" name="" id="bookingdetail" style="width: 250px; height: 30px;"></td></tr>
+</table>
+
+</div>
+</form>
+<br><br><br><br>
+<button id="subcon">submit</button>
+<br><br>
+
+
+<footer>
+<img src="calllogo.jdbc.jpg"   width="30px" height="30px" alt="">
+<h3>CALL US</h3>
++91 9597004269 <br>
++91 9007205567
+<br>
+<img src="maillogo.jdbc.png" width="30px" height="30px"   alt="">
+<h3>MAIL US</h3>
+YaliEventsrmd@gmail.com
+<br>
+<br>
+<img src="addresslogo.jdbc.png"   width="30px" height="30px" alt="">
+<h3>ADDRESS</h3>
+NO:32,
+Yadava Commercial Complex ,<br>
+kannan Street, <br>
+pattinamkattan Ramanathapuram,<br>
+Tamil Nadu 623503.
+<br>
+------------
+
+
+</footer>
+</center>
+</p>
+
+
+
+</div> 
+
+<script>
+
+
+let username =document.getElementById("username")
+let usernumber =document.getElementById("usernumber")
+let usermail=document.getElementById("usermail")
+let bookingdetail=document.getElementById("bookingdetail")
+let submit2=document.getElementById("subcon")
+
+submit2.addEventListener('click',function(){
+let appointment={
+cusname:username.value,
+cusphone:usernumber.value,
+cusemail:usermail.value,
+cusbookingdetail:bookingdetail.value
+
+}
+console.log(JSON.stringify(appointment))
+fetch("http://localhost:8080/appoimentinsert", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(appointment)
+})
+.then(res=>res.text())
+.then(data=>{
+
+     alert("your data had sucessfully submited")
+     console.log(data)
+})
+.catch(error=>console.log(error));
+
+});
+</script>
+
+
+
+    
+</body>
+</html>

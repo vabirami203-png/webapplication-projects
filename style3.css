@@ -1,0 +1,30 @@
+*{
+    background-color: rgb(242, 192, 252);
+}
+#h{
+    text-align: center;
+}
+.p1{
+
+display: flex;
+align-items: flex-start;
+
+}
+.p2{
+    display: flex;
+    align-items: flex-start;
+}
+.p3{
+display: flex;
+align-items: flex-start;
+
+}
+.p4{
+display: flex;
+align-items: flex-start;
+
+}
+.p5{
+    display: flex;
+    align-items: flex-start;
+}

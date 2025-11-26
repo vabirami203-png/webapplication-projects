@@ -1,0 +1,45 @@
+
+*{
+
+justify-content: center;
+background-color: rgb(168, 135, 199);
+
+}
+
+
+
+#d2{
+position: absolute;
+top: 0%;
+
+.d3{
+
+    justify-content: center;
+font-size: large;
+
+}
+#subbook{
+
+background-color: rgb(143, 232, 143);
+cursor: pointer;
+
+}
+.catalog{
+
+display: flex;
+justify-content: space-between;
+width: 100%;
+margin: auto;
+
+
+
+}
+
+
+
+}
+
+
+
+
+

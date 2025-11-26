@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YaliEvents.site </title>
+    <link rel="icon" type="image/png" href="image1.jdbc.jpg">
+     <link rel="stylesheet" href="style1.css">
+
+     
+</head>
+<body>
+    <header>
+        <h1 class="con">WELCOME TO YaliEvents</h1>
+    <nav>
+        <ul class="na">
+            <li><a href="">Home</a></li>
+            <li><a href="pageabout.html">About</a></li>
+            <li><a href="Service.html">Service</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Booknow.html">Book Now </a></li>
+
+        </ul>
+    </nav>
+    </header>
+    <section class="main">
+        <div class="p1"><img src="image1.jdbc.jpg" width="1500px" height="600px" >
+       
+            <div class="d2"> <h2> <button id="b1"  >LOGIN</button></h2></div>
+        <div class="d3">  <H2><button id="b2" >SIGN_IN</button></H2></div>
+    
+        
+        <div id="logindiv">
+           
+         <table>   
+        <form action="login" method="post">
+          <h3>LOGIN</h3>
+          <br>
+           <tr><td><label for="">Name</label></td> 
+        <td><input type="text" name="" id="username"></td></tr>
+        <tr><td><label for="">PassWord</label></td>
+       <td><input type="text" name="" id="userpassword"></td> </tr>
+    
+    </form>
+        </table>
+        <br>
+        <button id="submit">submit</button>
+        </div>
+     
+     
+
+         <div id="signindiv">
+
+<table>   
+        <form action="signin" method="post">
+          <h3>SIGN_IN</h3>
+          <br>
+           <tr><td><label for="">Name</label></td> 
+        <td><input type="text" name="" id="user_name"></td></tr>
+        <tr><td><label for="">Phone_numder</label></td>
+      <td><input type="text" name="" id="user_phone"></td>  </tr>
+        
+        <tr><td><label for="">E_MAIL</label></td>
+       <td><input type="text" name="" id="usermail"></td> </tr>
+    
+    </form>
+        </table>
+
+<br>
+<button id="sub2"> submit</button>
+
+        </div>
+        
+    </div>
+
+    </section>
+    
+    
+     
+    <footer  class="par">
+        <p >
+             <h4>make your destination movement with us....</h4>
+            </p>
+
+    </footer>
+    <script>
+
+   let Login=document.getElementById("b1")
+   let logindiv=document.getElementById("logindiv")
+ let username=document.getElementById("username")
+ let userpassword=document.getElementById("userpassword")
+let submit=document.getElementById("submit")
+
+   Login.addEventListener('click',function(){
+
+if(logindiv.style.display==='none'||logindiv.style.display===''){
+      
+    logindiv.style.display='block';
+}
+else{logindiv.style.display='none'}
+ });
+
+submit.addEventListener('click',function(){
+let loginuser={
+
+name:username.value,
+password:userpassword.value
+
+}
+console.log(JSON.stringify(loginuser))
+fetch("http://localhost:8080/logininsert", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(loginuser)
+})
+.then(res=>res.json())
+.then(data=>{
+
+     alert("your data had sucessfully submited")
+     console.log(data)
+})
+.catch(error=>console.log(error));
+
+if(submit.style.display==='value'||submit.style.display===''){
+   username.value='';
+   userpassword.value='';
+logindiv.style.display='none';
+
+}
+
+});
+
+
+
+let signin=document.getElementById("b2")
+   let signindiv=document.getElementById("signindiv")
+ let user_name=document.getElementById("user_name")
+ let user_phone=document.getElementById("user_phone")
+ let usermail=document.getElementById("usermail")
+let u_submit=document.getElementById("sub2")
+
+   signin.addEventListener('click',function(){
+
+if(signindiv.style.display==='none'||signindiv.style.display===''){
+      
+    signindiv.style.display='block';
+}
+else{signindiv.style.display='none'}
+ });
+
+u_submit.addEventListener('click',function(){
+let signinuser={
+name:user_name.value,
+phone:user_phone.value,
+email:usermail.value
+
+}
+console.log(JSON.stringify(signinuser))
+fetch("http://localhost:8080/sigininsert", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(signinuser)
+})
+.then(res=>res.json())
+.then(data=>{
+
+     alert("your data had sucessfully submited")
+     console.log(data)
+})
+.catch(error=>console.log(error));
+
+if(u_submit.style.display==='value'||u_submit.style.display===''){
+   user_name.value='';
+   user_phone.value='';
+   usermail.value='';
+signindiv.style.display='none';
+
+}
+
+});
+
+
+  </script>
+  
+ 
+
+ 
+   
+
+    
+</body>
+</html>

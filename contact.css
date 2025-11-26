@@ -1,0 +1,21 @@
+*{
+    text-align: center;
+background-color: rgb(233, 207, 249);
+}
+
+
+
+#table{
+display: flex;
+justify-content: center;
+align-items: center;
+height: 10vh;
+}
+#subcon{
+justify-content: center;
+background-color: rgb(165, 100, 226);
+
+
+
+
+}

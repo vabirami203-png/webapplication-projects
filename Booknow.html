@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking page</title>
+    <link rel="stylesheet" href="book.css">
+</head>
+<body>
+  
+    <center>
+      
+          <div id="d2"><h2>BOOK NOW...</h2>
+            <br>
+
+      <div class="d3"> <table>
+
+      <form action="">
+       <h2>
+     <tr><td><label for="" >Name</label></td>
+   <td> <input type="text" name="" id="username" style="width: 250px; height: 30px;" ></td></tr>
+     <tr><td> <label for="">Phone number</label></td>
+    <td><input type="tel" name="" id="usernumber"   style="width: 250px;height: 30px;"></td></tr>
+    <tr><td><label for="">E-mail</label></td>
+    <td><input type="text" name="" id="usermail" style="width: 250px; height: 30px;"></td></tr>
+    <tr><td><label for="">Date</label></td>
+    <td><input type="text" name="" id="eventdate"   placeholder="yyyy-mm-dd"  style="width: 250px;height: 30px;"></td></tr>
+   <tr><td> <label for="">Address</label></td>
+    <td><input type="text" name="" id="address" style="width: 250px; height: 55px;"> </td></tr>
+    
+       </h2> </form>
+
+</table>
+ </div>
+ <h3 style="display: block;">package_category</h3>
+<div class="catalog">
+
+<div id="luxury">
+
+<h2><input type="checkbox" id="accept1" name="selected" value="yes" aria-checked="true"><label for="">luxury_package</label></h2>
+<ul><li>Grand venue with premium floral & light decoration</li>
+
+<li>Multi-cuisine catering with live counters and mocktails
+</li>
+<li>Professional photography, videography & drone coverage</li>
+
+<li>Bridal & groom makeup with designer outfits</li>
+
+<li>Live music, DJ and stage entertainment</li>
+
+<li>Luxury car entry, guest management & return gifts</li>
+
+<li>5-star accommodation with full event coordination
+</li></ul>
+</div>
+<div id="premim">
+<h2><input type="checkbox" id="accept2" name="selected" value="yes" aria-checked="true"><label for="">Premium_package</label></h2>
+<ul><li>Elegant venue with themed floral decoration</li>
+
+ <li>Multi-cuisine buffet with dessert & juice counters</li>
+
+<li>Professional photography & video coverage </li>
+
+<li>HD bridal makeup and groom styling</li>
+
+<li>DJ music or light entertainment</li>
+
+<li>Comfortable guest seating & welcome drinks</li>
+
+<li>Couple car entry with decoration</li>
+
+<li>Full event coordination & support</li>
+</li></ul> </div>
+<div id="budget">
+<h2><input type="checkbox" id="accept3" name="selected" value="yes" aria-checked="true"><label for="">Budget_package</label></h2>
+<ul>
+
+<li>Simple hall or outdoor setup with floral backdrop</li>
+
+<li>South Indian / Veg buffet catering</li>
+
+<li>Basic photography & videography</li>
+
+<li> Normal bridal makeup and dress support</li>
+
+<li>Light music or speaker setup
+</li>
+<li>Standard seating and stage arrangement</li>
+
+<li>Welcome banner & name board</li>
+
+<li> On-day event coordination
+</li></ul>
+
+
+</div></div>
+<h3><button id="subbook">submit</button></h3>
+<footer class="foot">
+<img src="calllogo.jdbc.jpg"   width="30px" height="30px" alt="">
+<h3>CALL US</h3>
++91 9597004269 <br>
++91 9007205567
+<br>
+<img src="maillogo.jdbc.png" width="30px" height="30px"   alt="">
+<h3>MAIL US</h3>
+YaliEventsrmd@gmail.com
+<br>
+<br>
+<img src="addresslogo.jdbc.png"   width="30px" height="30px" alt="">
+<h3>ADDRESS</h3>
+NO:32,
+Yadava Commercial Complex ,<br>
+kannan Street, <br>
+pattinamkattan Ramanathapuram,<br>
+Tamil Nadu 623503.
+<br>
+------------
+  </footer>
+      
+    </div> 
+    
+    </center>
+<script>
+
+
+let name = document.getElementById("username");
+let phone = document.getElementById("usernumber");
+let mail = document.getElementById("usermail");
+let eventdate = document.getElementById("eventdate");
+let address = document.getElementById("address");
+
+let package1 = document.getElementById("accept1");
+let package2 = document.getElementById("accept2");
+let package3 = document.getElementById("accept3");
+
+let submit = document.getElementById("subbook");
+
+
+let selectedPackage = null;
+
+package1.addEventListener('click', () => {
+    if (package1.checked) {
+        selectedPackage = "Luxury_package";
+    }
+});
+
+package2.addEventListener('click', () => {
+    if (package2.checked) {
+        selectedPackage = "Premium_package";
+    }
+});
+
+package3.addEventListener('click', () => {
+    if (package3.checked) {
+        selectedPackage = "Budget_package";
+    }
+});
+
+submit.addEventListener('click', function () {
+
+    let book = {
+        name: name.value,
+        phone: phone.value,
+        mail: mail.value,
+        date: eventdate.value,
+        address: address.value,
+        eventpackage: selectedPackage   
+    };
+
+    console.log(JSON.stringify(book));
+
+    fetch("http://localhost:8080/bookinsert", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(book)
+    })
+        .then(res => res.text())
+        .then(data => {
+            alert("Your booking has been successfully submitted");
+            console.log(data);
+        })
+        .catch(error => console.log(error));
+
+ });
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+</body>
+</html>
